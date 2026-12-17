@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Théo Soulat — Portfolio BTS SIO SISR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f6f3; --surface:#ffffff; --ink:#15181e; --muted:#5d6470; --soft:#8b919b;
+  --line:#e3e3de; --accent:#1d4ed8; --accent-soft:#e8eefc; --ok:#15803d;
+  --r:12px;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'DM Mono',ui-monospace,monospace;
+  --head:'Syne',var(--sans);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);line-height:1.15;letter-spacing:-.01em}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+
+/* NAV */
+header.top{position:sticky;top:0;z-index:20;background:rgba(246,246,243,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--head);font-weight:700;font-size:17px;color:var(--ink)}
+.brand:hover{text-decoration:none}
+.brand small{font-family:var(--mono);font-weight:400;font-size:11.5px;color:var(--soft);margin-left:10px;letter-spacing:.04em}
+nav.links{display:flex;gap:4px}
+nav.links a{color:var(--muted);font-size:14px;padding:7px 13px;border-radius:8px;transition:background .2s,color .2s}
+nav.links a:hover{background:#ecece7;color:var(--ink);text-decoration:none}
+nav.links a.active{color:var(--ink);background:#e7e7e1;font-weight:500}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:38px;height:34px;font-size:17px;cursor:pointer;color:var(--ink)}
+
+nav.links a.li{display:inline-flex;align-items:center;color:#0a66c2;padding:7px 10px}
+nav.links a.li:hover{background:#e8f0fa;color:#004182}
+.viewer{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;justify-content:center}
+.viewer a{display:block;max-width:760px;width:100%}
+.viewer img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:6px;transition:box-shadow .2s}
+.viewer a:hover img{box-shadow:0 10px 30px -14px rgba(0,0,0,.35)}
+.lightbox{position:fixed;inset:0;z-index:50;background:rgba(20,22,26,.82);display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:40px 20px}
+.lightbox.on{display:flex}
+.lightbox img{max-width:1100px;width:100%;background:#fff;border-radius:6px}
+.lightbox button{position:fixed;top:16px;right:20px;background:#fff;border:0;border-radius:8px;width:38px;height:38px;font-size:17px;cursor:pointer}
+.cvframe{width:100%;height:860px;border:1px solid var(--line);border-radius:var(--r);background:#eee;display:block}
+.soon{font-family:var(--mono);font-size:12px;color:var(--soft);padding:7px 0}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.kpi{padding:24px 22px;border-right:1px solid var(--line)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font-family:var(--head);font-size:30px;font-weight:700;color:var(--ink);line-height:1.1}
+.kpi span{font-size:13px;color:var(--muted)}
+.esec{margin-top:60px}
+.sites{display:grid;grid-template-columns:1fr 140px 1fr;align-items:center}
+.site{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.site h3{font-size:18px;margin:10px 0 6px}
+.site p{color:var(--muted);font-size:14px}
+.pin{font-family:var(--mono);font-size:11px;padding:3px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent)}
+.link-line{position:relative;height:2px;background:repeating-linear-gradient(90deg,var(--accent) 0 6px,transparent 6px 12px);margin:0 8px}
+.link-line span{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:10.5px;color:var(--soft);white-space:nowrap}
+.split2{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
+.bridge{display:flex;justify-content:space-between;align-items:center;gap:26px;background:#f0f3fb;border-color:#d8e1f5}
+.bridge p{max-width:620px}
+@media (max-width:900px){.kpis{grid-template-columns:1fr 1fr}.kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--line)}
+ .sites{grid-template-columns:1fr}.link-line{height:36px;width:2px;margin:6px auto;background:repeating-linear-gradient(180deg,var(--accent) 0 6px,transparent 6px 12px)}.link-line span{display:none}
+ .split2{grid-template-columns:1fr}.bridge{flex-direction:column;align-items:flex-start}}
+
+.proj-head{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.proj-head p{max-width:720px}
+.phases{list-style:none;counter-reset:ph;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:22px;border-top:1px solid var(--line)}
+.phases li{counter-increment:ph;padding:18px 18px 4px 0;position:relative}
+.phases li::before{content:counter(ph);display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-size:12px;margin-bottom:10px}
+.phases li:not(:last-child)::after{content:"";position:absolute;top:30px;left:32px;right:10px;height:1px;background:var(--line)}
+.phases b{display:block;font-size:14.5px;margin-bottom:4px}
+.phases span{font-size:13.5px;color:var(--muted)}
+@media (max-width:900px){.phases{grid-template-columns:1fr 1fr}.phases li::after{display:none}}
+
+/* PAGES */
+.page{display:none;padding:72px 0 96px}
+.page.on{display:block;animation:in .45s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.h1{font-size:clamp(34px,4.6vw,52px);font-weight:700;margin-bottom:16px}
+.lead{color:var(--muted);max-width:680px;font-size:16.5px;margin-bottom:44px}
+.h2{font-size:24px;font-weight:700;margin:0 0 18px}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:9px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:border-color .2s,transform .2s,box-shadow .2s;cursor:pointer;font-family:var(--sans)}
+.btn:hover{text-decoration:none;border-color:#c9c9c2;transform:translateY(-1px);box-shadow:0 4px 14px -8px rgba(0,0,0,.25)}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.sm{padding:7px 13px;font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:border-color .2s,box-shadow .2s}
+.card:hover{border-color:#d2d2cb;box-shadow:0 10px 30px -22px rgba(0,0,0,.35)}
+.card h3{font-size:18.5px;font-weight:700;margin-bottom:8px}
+.card p{color:var(--muted);font-size:14.5px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-family:var(--mono);font-size:11.5px;padding:3px 9px;border-radius:6px;background:#f1f1ec;color:#4a505b;border:1px solid var(--line)}
+.meta{font-family:var(--mono);font-size:12px;color:var(--soft);margin-bottom:8px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ACCUEIL */
+.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:48px;align-items:center;padding-top:24px}
+.hero h1{font-size:clamp(44px,6.4vw,78px);font-weight:800;letter-spacing:-.025em;margin-bottom:18px}
+.hero h1 span{color:var(--accent)}
+.hero .lead{margin-bottom:32px}
+.facts{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:8px 22px}
+.facts li{list-style:none;display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.facts li:last-child{border-bottom:0}
+.facts li span:first-child{color:var(--soft);font-family:var(--mono);font-size:12px;padding-top:2px}
+.facts li span:last-child{text-align:right;font-weight:500}
+.quick{margin-top:64px}
+
+/* E5 sous-navigation */
+.subnav{display:flex;gap:4px;padding:4px;background:#ecece7;border-radius:10px;width:fit-content;margin-bottom:36px;flex-wrap:wrap}
+.subnav button{border:0;background:none;padding:8px 16px;border-radius:7px;font-family:var(--sans);font-size:14px;color:var(--muted);cursor:pointer;transition:background .2s,color .2s}
+.subnav button.on{background:var(--surface);color:var(--ink);font-weight:500;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sub{display:none}.sub.on{display:block;animation:in .4s ease both}
+
+/* tableaux */
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{font-size:12px;font-weight:600;color:var(--muted);background:#fafaf7;text-transform:none}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fbfbf9}
+.synth th.c,.synth td.c{text-align:center;width:92px}
+.synth thead th.c{font-size:11.5px;line-height:1.3}
+.chk{display:inline-block;width:20px;height:20px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font-size:13px;line-height:20px;font-weight:600}
+.synth td:first-child{min-width:300px}
+.synth .group td{background:#f3f3ee;font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.04em}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+
+/* réalisations */
+.real{display:grid;grid-template-columns:1fr auto;gap:26px;align-items:start}
+.real .num{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.real ul{margin:12px 0 0 18px;color:var(--muted);font-size:14px}
+.real .side{display:flex;flex-direction:column;gap:8px;min-width:170px}
+.pdf{display:none;margin-top:18px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.pdf.on{display:block}
+.pdf iframe{width:100%;height:620px;border:0;display:block;background:#eee}
+
+/* veille */
+.vgrid{display:grid;grid-template-columns:1.3fr .7fr;gap:16px;margin-bottom:28px}
+.alert{border-left:3px solid #dc2626}
+.alert .score{font-family:var(--head);font-size:40px;font-weight:800;color:#dc2626;line-height:1;margin:8px 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.steps .card .meta{color:var(--accent)}
+.fiche dl{display:grid;grid-template-columns:140px 1fr;border-top:1px solid var(--line);margin-top:16px}
+.fiche dt,.fiche dd{padding:14px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.fiche dt{font-weight:600}
+.fiche dd{color:var(--muted)}
+.fiche dl>:nth-last-child(-n+2){border-bottom:0}
+.cves{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.cve{border:1px solid var(--line);border-radius:9px;padding:11px 13px;background:#fafaf7}
+.cve code{font-family:var(--mono);font-size:12px;color:var(--ink)}
+.cve b{display:block;font-family:var(--head);font-size:22px}
+.cve small{font-size:12px;color:var(--soft)}
+.todo{list-style:none}
+.todo li{position:relative;padding:3px 0 3px 26px}
+.todo li::before{content:"";position:absolute;left:0;top:8px;width:14px;height:14px;border:1.5px solid #b9bcc3;border-radius:4px}
+.todo li.done::before{background:var(--ok);border-color:var(--ok)}
+.pill{font-size:12px;padding:2px 9px;border-radius:999px;background:#f1f1ec;color:var(--muted)}
+.pill.ok{background:#e7f5ec;color:var(--ok)}
+.vsec{margin-top:52px}
+
+/* CV */
+.cv{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:start}
+.tl{list-style:none;border-left:2px solid var(--line);padding-left:22px}
+.tl li{position:relative;padding-bottom:22px}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:-28px;top:7px;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tl .d{font-family:var(--mono);font-size:12px;color:var(--soft)}
+.tl b{display:block;font-weight:600}
+.tl p{color:var(--muted);font-size:14px}
+.kv li{list-style:none;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;gap:12px}
+.kv li:last-child{border-bottom:0}
+.kv li span:first-child{color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding:26px 0;font-size:13px;color:var(--soft)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@media (max-width:900px){
+  nav.links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;background:var(--bg);padding:10px 20px 16px;border-bottom:1px solid var(--line)}
+  nav.links.open{display:flex}
+  .burger{display:block}
+  .hero,.vgrid,.cv,.real{grid-template-columns:1fr}
+  .g2,.g3,.steps,.cves{grid-template-columns:1fr 1fr}
+  .real .side{flex-direction:row;flex-wrap:wrap}
+}
+@media (max-width:600px){.g2,.g3,.steps,.cves{grid-template-columns:1fr}.fiche dl{grid-template-columns:1fr}.fiche dt{border-bottom:0;padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/accueil">Théo Soulat<small>BTS SIO · SISR</small></a>
+    <button class="burger" aria-label="Menu" onclick="document.querySelector('nav.links').classList.toggle('open')">☰</button>
+    <nav class="links">
+      <a href="#/accueil" data-r="accueil">Accueil</a>
+      <a href="#/entreprise" data-r="entreprise">Entreprise</a>
+      <a href="#/e5" data-r="e5">Épreuve E5</a>
+      <a href="#/e6" data-r="e6">Épreuve E6</a>
+      <a href="#/veille" data-r="veille">Veille</a>
+      <a href="#/apropos" data-r="apropos">À propos</a>
+      <a href="#/cv" data-r="cv">CV</a>
+      <a class="li" href="https://www.linkedin.com/in/theo-soulat-701298356" target="_blank" rel="noopener" aria-label="Mon profil LinkedIn" title="LinkedIn"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ===================== ACCUEIL ===================== -->
+<section class="page" id="p-accueil">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <p class="eyebrow rv">Portfolio · BTS SIO option SISR</p>
+        <h1 class="rv">Théo Soulat<br><span>Systèmes &amp; réseaux</span></h1>
+        <p class="lead rv">Étudiant en BTS Services Informatiques aux Organisations, option Solutions d'Infrastructure, Systèmes et Réseaux. En alternance à la Cellule de Maintenance des Réseaux de l'Hôpital Paris Est Val-de-Marne.</p>
+        <div class="row rv">
+          <a class="btn pri" href="#/e5">Épreuve E5 →</a>
+          <a class="btn" href="CV_Theo_Soulat.pdf" target="_blank" rel="noopener">Mon CV</a>
+          <a class="btn" href="https://www.linkedin.com/in/theo-soulat-701298356" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <ul class="facts rv">
+        <li><span>FORMATION</span><span>BTS SIO SISR</span></li>
+        <li><span>ÉCOLE</span><span>Lycée IRIS, Paris 17e</span></li>
+        <li><span>ALTERNANCE</span><span>HPEVM — CMR</span></li>
+        <li><span>VEILLE</span><span>Sécurité d'Active Directory</span></li>
+      </ul>
+    </div>
+
+    <div class="quick">
+      <p class="eyebrow rv">Réalisations</p>
+      <div class="grid g2">
+        <a class="card rv" href="#/e5/realisations" style="color:inherit;text-decoration:none"><p class="meta">01</p><h3>Cluster web haute disponibilité</h3><p>HAProxy et Heartbeat sous VMware.</p></a>
+        <a class="card rv" href="#/e5/realisations" style="color:inherit;text-decoration:none"><p class="meta">02</p><h3>Gestion de parc OCS / GLPI / AD</h3><p>Inventaire automatique et contrôleur de domaine.</p></a>
+        <a class="card rv" href="#/e5/realisations" style="color:inherit;text-decoration:none"><p class="meta">03</p><h3>Routeur Linux : DHCP, routage, NAT</h3><p>Deux sous-réseaux et accès à Internet.</p></a>
+        <a class="card rv" href="#/e5/realisations" style="color:inherit;text-decoration:none"><p class="meta">04</p><h3>Administration réseau : VLAN</h3><p>Sept VLAN et routage inter-VLAN sous Packet Tracer.</p></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ENTREPRISE ===================== -->
+<section class="page" id="p-entreprise">
+  <div class="wrap">
+    <p class="eyebrow rv">Entreprise d'accueil</p>
+    <h2 class="h1 rv">Hôpitaux Paris Est Val-de-Marne</h2>
+    <p class="lead rv">Je fais mon alternance aux HPEVM, un établissement public de santé né en janvier 2024 de la fusion des Hôpitaux de Saint-Maurice et du Centre Hospitalier Les Murets. J'y travaille au sein de la CMR, la Cellule de Maintenance des Réseaux.</p>
+
+    <div class="kpis rv">
+      <div class="kpi"><b>2024</b><span>Création par fusion de deux établissements</span></div>
+      <div class="kpi"><b>≈ 1 M</b><span>habitants couverts, Paris Est et Val-de-Marne</span></div>
+      <div class="kpi"><b>3 500+</b><span>accouchements par an</span></div>
+      <div class="kpi"><b>2 000 – 4 999</b><span>salariés</span></div>
+    </div>
+
+    <div class="esec">
+      <h3 class="h2 rv">L'établissement</h3>
+      <div class="grid g2">
+        <div class="card rv">
+          <p class="meta">TERRITOIRE</p>
+          <h3>6 arrondissements parisiens et 26 villes du Val-de-Marne</h3>
+          <p>Les HPEVM prennent en charge environ 17 % des Parisiens et 40 % des Val-de-Marnais.</p>
+        </div>
+        <div class="card rv">
+          <p class="meta">ACTIVITÉS MÉDICALES</p>
+          <h3>Un hôpital public généraliste et spécialisé</h3>
+          <p>Psychiatrie adulte et enfant, l'une des plus grandes maternités du département, un centre de traitement de l'insuffisance rénale chronique, des soins de réadaptation et de l'imagerie.</p>
+          <div class="tags"><span class="tag">Psychiatrie</span><span class="tag">Obstétrique</span><span class="tag">Néphrologie</span><span class="tag">Médecine</span><span class="tag">Réadaptation</span><span class="tag">Imagerie</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="esec">
+      <h3 class="h2 rv">Les sites</h3>
+      <div class="sites rv">
+        <div class="site">
+          <span class="pin">Siège</span>
+          <h3>Site de Saint-Maurice</h3>
+          <p>12-14 rue du Val d'Osne, 94410 Saint-Maurice. Anciens Hôpitaux de Saint-Maurice, siège de l'établissement.</p>
+        </div>
+        <div class="link-line" aria-hidden="true"><span>réseau inter-sites</span></div>
+        <div class="site">
+          <span class="pin">Site</span>
+          <h3>Site Les Murets</h3>
+          <p>17 rue du Général Leclerc, 94510 La Queue-en-Brie. Ancien Centre Hospitalier Les Murets.</p>
+        </div>
+      </div>
+      <p class="note rv">S'y ajoutent de nombreuses structures de proximité (hôpitaux de jour, centres médico-psychologiques) à Paris et dans le Val-de-Marne, toutes reliées au système d'information de l'établissement.</p>
+    </div>
+
+    <div class="esec">
+      <h3 class="h2 rv">Mon service : la CMR</h3>
+      <div class="split2">
+        <div class="card rv">
+          <p class="meta">RÔLE</p>
+          <h3>Cellule de Maintenance des Réseaux</h3>
+          <p>La CMR garde opérationnels le réseau, les serveurs et les postes de travail de l'hôpital. Dans un établissement de soins, une panne réseau peut bloquer l'accès au dossier patient, aux résultats d'examens ou à l'imagerie : la disponibilité est une priorité absolue.</p>
+        </div>
+        <div class="card rv">
+          <p class="meta">ENVIRONNEMENT TECHNIQUE</p>
+          <ul class="kv">
+            <li><span>Annuaire</span><span>Active Directory</span></li>
+            <li><span>Réseau</span><span>Commutateurs Cisco, VLAN</span></li>
+            <li><span>Virtualisation</span><span>VMware</span></li>
+            <li><span>Postes</span><span>Windows</span></li>
+            <li><span>Parc</span><span>Gestion de parc et suivi des demandes</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="esec">
+      <h3 class="h2 rv">Mes domaines d'intervention</h3>
+      <div class="grid g2">
+        <div class="card rv"><p class="meta">01 · RÉSEAU</p><h3>Maintenance du réseau</h3><p>Interventions sur les équipements Cisco, brassage, VLAN et diagnostic des problèmes de connexion dans les services.</p></div>
+        <div class="card rv"><p class="meta">02 · IDENTITÉS</p><h3>Comptes et droits</h3><p>Gestion des comptes utilisateurs et des groupes dans Active Directory pour le personnel de l'hôpital.</p></div>
+        <div class="card rv"><p class="meta">03 · POSTES</p><h3>Parc informatique</h3><p>Préparation, installation et dépannage des postes de travail, inventaire du matériel.</p></div>
+        <div class="card rv"><p class="meta">04 · SUPPORT</p><h3>Assistance aux utilisateurs</h3><p>Traitement des demandes et des incidents remontés par les soignants et les services administratifs.</p></div>
+      </div>
+    </div>
+
+    <div class="esec">
+      <h3 class="h2 rv">Projet de deuxième année : migration vers Windows 11</h3>
+      <div class="card proj rv">
+        <div class="proj-head">
+          <div>
+            <p class="meta">CHEF DE PROJET · 2026-2027</p>
+            <h3>Passage des postes fixes de Windows 10 à Windows 11</h3>
+            <p>Mon formateur m'a confié la conduite de ce projet : faire passer tous les postes fixes sous Windows 11, en remplaçant ceux de génération G4 ou antérieure par des postes G5 minimum.</p>
+          </div>
+          <span class="pill">En cours</span>
+        </div>
+        <ol class="phases">
+          <li><b>Inventaire</b><span>Recenser les postes fixes et repérer ceux de génération G4 ou antérieure.</span></li>
+          <li><b>Planification</b><span>Organiser les remplacements et les migrations service par service.</span></li>
+          <li><b>Déploiement</b><span>Remplacer les postes trop anciens par des G5 minimum et installer Windows 11.</span></li>
+          <li><b>Accompagnement</b><span>Aider les utilisateurs et traiter les incidents après la migration.</span></li>
+        </ol>
+        <div class="tags"><span class="tag">Gestion de projet</span><span class="tag">Windows 11</span><span class="tag">Gestion de parc</span><span class="tag">Déploiement</span></div>
+      </div>
+    </div>
+
+    <div class="esec">
+      <h3 class="h2 rv">Les enjeux du numérique à l'hôpital</h3>
+      <div class="grid g3">
+        <div class="card rv"><p class="meta">CONTINUITÉ</p><h3>Fonctionner 24 h/24</h3><p>Les soins ne s'arrêtent jamais : le système d'information doit rester disponible jour et nuit, sur tous les sites.</p></div>
+        <div class="card rv"><p class="meta">CONFIDENTIALITÉ</p><h3>Protéger les données de santé</h3><p>Les données des patients sont parmi les plus sensibles : droits d'accès stricts et traçabilité sont obligatoires.</p></div>
+        <div class="card rv"><p class="meta">CYBERSÉCURITÉ</p><h3>Résister aux attaques</h3><p>Les hôpitaux sont une cible fréquente des rançongiciels, souvent par la compromission d'Active Directory. C'est ce qui a orienté ma <a href="#/veille">veille</a>.</p></div>
+      </div>
+    </div>
+
+    <div class="esec">
+      <div class="card bridge rv">
+        <div>
+          <p class="meta">LIEN AVEC MA FORMATION</p>
+          <h3>Ce que l'alternance apporte à mon BTS</h3>
+          <p>Les technologies que j'utilise à la CMR sont celles de mes TP : Active Directory, Cisco, VMware, gestion de parc. Le terrain me montre les contraintes réelles d'une infrastructure critique, et mes TP me permettent de les reproduire en labo.</p>
+        </div>
+        <div class="row">
+          <a class="btn sm" href="#/e5/realisations">Mes réalisations E5</a>
+          <a class="btn sm" href="https://www.hpevm.fr" target="_blank" rel="noopener">Site des HPEVM</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== E5 ===================== -->
+<section class="page" id="p-e5">
+  <div class="wrap">
+    <p class="eyebrow rv">Épreuve E5 — Support et mise à disposition de services informatiques</p>
+    <h2 class="h1 rv">Épreuve E5</h2>
+    <p class="lead rv">Mon tableau de synthèse des réalisations professionnelles et les comptes rendus de chaque réalisation.</p>
+
+    <div class="subnav rv">
+      <button data-s="synthese">Tableau de synthèse</button>
+      <button data-s="realisations">Réalisations</button>
+    </div>
+
+    <!-- Tableau de synthèse -->
+    <div class="sub" id="s-synthese">
+      <div class="viewer">
+        <a href="documents/Tableau_de_synthese_E5_apercu.png" id="openTab" title="Agrandir le tableau">
+          <img src="documents/Tableau_de_synthese_E5_apercu.png" alt="Tableau de synthèse des réalisations professionnelles — Épreuve E5 — SOULAT Théo" loading="lazy">
+        </a>
+      </div>
+      <div class="row" style="margin-top:16px">
+        <a class="btn sm" href="documents/Tableau_de_synthese_E5_SOULAT_Theo.pdf" target="_blank" rel="noopener">Ouvrir en PDF</a>
+        <a class="btn sm" href="documents/Tableau_de_synthese_E5_SOULAT_Theo.xlsx" download>Télécharger le fichier Excel</a>
+      </div>
+      <p class="note">Clique sur le tableau pour l'agrandir.</p>
+    </div>
+
+    <!-- Réalisations -->
+    <div class="sub" id="s-realisations">
+      <div class="grid">
+
+        <article class="card">
+          <div class="real">
+            <div>
+              <p class="num">RÉALISATION 01 · 2025-2026</p>
+              <h3>Mise en place d'un cluster web haute disponibilité</h3>
+              <p>Garantir l'accès à un site web même en cas de panne d'un serveur. HAProxy répartit la charge entre deux serveurs web en round-robin ; Heartbeat fait basculer une adresse IP virtuelle du load balancer principal vers le secondaire.</p>
+              <ul>
+                <li>5 machines virtuelles sous VMware : un client, deux load balancers, deux serveurs Apache2/PHP</li>
+                <li>Deux réseaux : WAN 192.168.0.0/24 et LAN 172.20.0.0/24</li>
+                <li>Tests de bascule : panne du nœud principal, reprise du service, retour à la normale</li>
+              </ul>
+              <div class="tags"><span class="tag">HAProxy</span><span class="tag">Heartbeat</span><span class="tag">Apache2</span><span class="tag">VMware</span><span class="tag">Debian</span></div>
+            </div>
+            <div class="side">
+              <button class="btn sm" data-pdf="pdf1">Aperçu du compte rendu</button>
+              <a class="btn sm" href="documents/TP_Cluster_HA_HAProxy_Heartbeat.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a>
+            </div>
+          </div>
+          <div class="pdf" id="pdf1" data-src="documents/TP_Cluster_HA_HAProxy_Heartbeat.pdf"></div>
+        </article>
+
+        <article class="card">
+          <div class="real">
+            <div>
+              <p class="num">RÉALISATION 02</p>
+              <h3>Solution de gestion de parc : OCS, GLPI et contrôleur de domaine</h3>
+              <p>Inventorier automatiquement le matériel et les logiciels des postes, centraliser ces informations dans GLPI et gérer les utilisateurs avec Active Directory.</p>
+              <ul>
+                <li>Serveur OCS Inventory NG et serveur GLPI sous Linux, avec leurs bases de données</li>
+                <li>Inventaire automatique d'un poste client Windows 10 et synchronisation OCS → GLPI</li>
+                <li>Contrôleur de domaine Active Directory sous Windows Server</li>
+              </ul>
+              <div class="tags"><span class="tag">OCS Inventory</span><span class="tag">GLPI</span><span class="tag">MariaDB</span><span class="tag">Apache2</span><span class="tag">Active Directory</span></div>
+            </div>
+            <div class="side">
+              <button class="btn sm" data-pdf="pdf2">Aperçu du compte rendu</button>
+              <a class="btn sm" href="documents/TP_Gestion_de_parc_OCS_GLPI_AD.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a>
+            </div>
+          </div>
+          <div class="pdf" id="pdf2" data-src="documents/TP_Gestion_de_parc_OCS_GLPI_AD.pdf"></div>
+        </article>
+
+        <article class="card">
+          <div class="real">
+            <div>
+              <p class="num">RÉALISATION 03 · DÉCEMBRE 2025 · EN BINÔME</p>
+              <h3>Configuration d'un routeur Linux : DHCP, routage et NAT</h3>
+              <p>Un routeur Linux à deux interfaces LAN distribue automatiquement les adresses, fait communiquer deux sous-réseaux et donne accès à Internet. Réalisé avec Tom Aires-Da-Silva.</p>
+              <ul>
+                <li>Interfaces ens37 (192.168.47.0/24) et ens38 (192.168.57.0/24)</li>
+                <li>Service DHCP sur les deux sous-réseaux, activation du routage IP, NAT vers Internet</li>
+                <li>Phase de validation par des tests réseau depuis les postes clients</li>
+              </ul>
+              <div class="tags"><span class="tag">Linux</span><span class="tag">DHCP</span><span class="tag">Routage IP</span><span class="tag">NAT</span></div>
+            </div>
+            <div class="side">
+              <button class="btn sm" data-pdf="pdf3">Aperçu du compte rendu</button>
+              <a class="btn sm" href="documents/TP_Routeur_DHCP_Routage_NAT.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a>
+            </div>
+          </div>
+          <div class="pdf" id="pdf3" data-src="documents/TP_Routeur_DHCP_Routage_NAT.pdf"></div>
+        </article>
+
+        <article class="card">
+          <div class="real">
+            <div>
+              <p class="num">RÉALISATION 04</p>
+              <h3>Administration réseau : VLAN et routage inter-VLAN</h3>
+              <p>Découper le réseau d'un site en sept VLAN selon le nombre d'hôtes de chaque service, puis configurer commutateurs et routeurs Cisco pour les faire communiquer.</p>
+              <ul>
+                <li>Plan d'adressage en 172.20.0.0 : Administration, Équipes, WiFi, VIP-Presse, Caméras IP, Fournisseurs, Restaurant</li>
+                <li>Mot de passe sur tous les équipements, VLAN sur les commutateurs, routeurs billetterie, magasin et principal</li>
+                <li>Validation par ping entre tous les postes, sous Cisco Packet Tracer</li>
+              </ul>
+              <div class="tags"><span class="tag">Cisco</span><span class="tag">VLAN</span><span class="tag">Routage</span><span class="tag">Packet Tracer</span></div>
+            </div>
+            <div class="side">
+              <button class="btn sm" data-pdf="pdf4">Aperçu du compte rendu</button>
+              <a class="btn sm" href="documents/TP_Administration_reseau_VLAN.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a>
+            </div>
+          </div>
+          <div class="pdf" id="pdf4" data-src="documents/TP_Administration_reseau_VLAN.pdf"></div>
+        </article>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===================== E6 ===================== -->
+<section class="page" id="p-e6">
+  <div class="wrap">
+    <p class="eyebrow rv">Épreuve E6 — Administration des systèmes et des réseaux</p>
+    <h2 class="h1 rv">Épreuve E6</h2>
+    <p class="lead rv">Mes projets d'infrastructure : conception de réseaux, services d'annuaire et de noms, sécurisation des échanges.</p>
+    <div class="grid">
+      <article class="card rv"><div class="real"><div>
+        <p class="num">PROJET 01 · SESSION 2026</p>
+        <h3>StadiumCompany — cahier des charges E6</h3>
+        <p>Infrastructure d'un stade à partir du cahier des charges IRIS-Paris : segmentation en VLAN, plan d'adressage et routage inter-VLAN, puis services sur la plateforme virtualisée.</p>
+        <ul>
+          <li>Mission 1 : segmentation VLAN, plan d'adressage et routage inter-VLAN sous Packet Tracer</li>
+          <li>Plateforme 1 (stadiumcompany.local) : DNS Windows Server 2025 avec serveur primaire et secondaire, Active Directory et pare-feu pfSense</li>
+        </ul>
+        <div class="tags"><span class="tag">Cisco</span><span class="tag">VLAN</span><span class="tag">Windows Server 2025</span><span class="tag">DNS</span><span class="tag">pfSense</span></div>
+      </div><div class="side"><span class="soon">Compte rendu à venir</span></div></div></article>
+
+      <article class="card rv"><div class="real"><div>
+        <p class="num">PROJET 02</p>
+        <h3>VPN IPsec site-à-site : Stade ↔ Billetterie</h3>
+        <p>Relier deux sites de manière chiffrée à travers un réseau public, avec trois routeurs Cisco sous Packet Tracer.</p>
+        <ul>
+          <li>Réseaux 172.20.0.0/24 (stade) et 192.168.1.0/24 (billetterie)</li>
+          <li>Tunnel IPsec entre R1 et R3, R2 jouant le rôle d'Internet</li>
+        </ul>
+        <div class="tags"><span class="tag">Cisco</span><span class="tag">IPsec</span><span class="tag">VPN</span><span class="tag">Packet Tracer</span></div>
+      </div><div class="side"><span class="soon">Compte rendu à venir</span></div></div></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VEILLE ===================== -->
+<section class="page" id="p-veille">
+  <div class="wrap">
+    <p class="eyebrow rv">Veille informationnelle</p>
+    <h2 class="h1 rv">Sécurisation d'Active Directory</h2>
+    <p class="lead rv">Je suis les failles, les attaques et les bonnes pratiques de durcissement d'Active Directory, l'annuaire qui gère l'identité de la plupart des organisations.</p>
+    <div>
+      <div class="vgrid">
+        <div class="card">
+          <p class="meta">THÈME</p>
+          <h3 style="font-size:22px">Sécurisation d'Active Directory</h3>
+          <p>Un attaquant qui contrôle un contrôleur de domaine contrôle tout le réseau. J'administre un domaine Windows en alternance et j'ai monté un contrôleur de domaine en TP : suivre les failles et le durcissement d'AD me sert directement, en entreprise comme en labo.</p>
+          <div class="tags"><span class="tag">CVE</span><span class="tag">Kerberos</span><span class="tag">NTLM</span><span class="tag">AD CS</span><span class="tag">Patch Tuesday</span></div>
+        </div>
+        <div class="card alert">
+          <p class="meta">DERNIÈRE ALERTE SUIVIE</p>
+          <div class="score">9,8</div>
+          <p>Score CVSS d'une faille LDAP sans authentification visant les contrôleurs de domaine, corrigée le 10/11/2026.</p>
+        </div>
+      </div>
+
+      <div class="vsec">
+        <h3 class="h2">Sources évaluées</h3>
+        <div class="tw"><table>
+          <thead><tr><th>#</th><th>Source</th><th>Type</th><th>Langue</th><th>Fiabilité</th><th>Fréquence</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener">CERT-FR</a></td><td>Institutionnel</td><td>FR</td><td>3/3</td><td>Quotidienne</td></tr>
+            <tr><td>2</td><td><a href="https://cyber.gouv.fr/" target="_blank" rel="noopener">ANSSI</a></td><td>Institutionnel</td><td>FR</td><td>3/3</td><td>Mensuelle</td></tr>
+            <tr><td>3</td><td><a href="https://msrc.microsoft.com/update-guide" target="_blank" rel="noopener">Microsoft Security Response Center</a></td><td>Éditeur</td><td>EN</td><td>3/3</td><td>Mensuelle</td></tr>
+            <tr><td>4</td><td><a href="https://www.it-connect.fr/" target="_blank" rel="noopener">IT-Connect</a></td><td>Presse / communauté</td><td>FR</td><td>3/3</td><td>Quotidienne</td></tr>
+            <tr><td>5</td><td><a href="https://www.lemagit.fr/" target="_blank" rel="noopener">LeMagIT</a></td><td>Presse</td><td>FR</td><td>2/3</td><td>Quotidienne</td></tr>
+            <tr><td>6</td><td><a href="https://thehackernews.com/" target="_blank" rel="noopener">The Hacker News</a></td><td>Presse</td><td>EN</td><td>2/3</td><td>Quotidienne</td></tr>
+            <tr><td>7</td><td><a href="https://www.bleepingcomputer.com/" target="_blank" rel="noopener">BleepingComputer</a></td><td>Presse</td><td>EN</td><td>3/3</td><td>Quotidienne</td></tr>
+            <tr><td>8</td><td><a href="https://adsecurity.org/" target="_blank" rel="noopener">ADSecurity.org</a></td><td>Communauté (expert)</td><td>EN</td><td>3/3</td><td>Irrégulière</td></tr>
+            <tr><td>9</td><td><a href="https://www.reddit.com/r/sysadmin/" target="_blank" rel="noopener">r/sysadmin</a></td><td>Communauté (forum)</td><td>EN</td><td>1/3</td><td>Continue</td></tr>
+          </tbody>
+        </table></div>
+        <p class="note">Critères : auteur identifié, date visible, sources citées, fréquence de publication, indépendance.</p>
+      </div>
+
+      <div class="vsec">
+        <h3 class="h2">Outils</h3>
+        <div class="steps">
+          <div class="card"><p class="meta">1 · COLLECTER</p><h3>FreshRSS</h3><p>Auto-hébergé. Les 9 sources rangées en 4 dossiers.</p></div>
+          <div class="card"><p class="meta">2 · ALERTER</p><h3>Google Alerts</h3><p>3 alertes : « Active Directory faille », « Active Directory vulnerability », « Kerberos OR NTLM Microsoft ».</p></div>
+          <div class="card"><p class="meta">3 · CONSERVER</p><h3>Obsidian</h3><p>Un coffre « Veille », un modèle de fiche et des tags.</p></div>
+          <div class="card"><p class="meta">4 · AUTOMATISER</p><h3>CERT-FR → Discord</h3><p>Le flux RSS du CERT-FR envoyé sur un salon personnel.</p></div>
+        </div>
+      </div>
+
+      <div class="vsec">
+        <h3 class="h2">Stratégie</h3>
+        <div class="tw"><table><tbody>
+          <tr><td style="width:220px;font-weight:600">Fréquence</td><td>15 min le lundi et le jeudi sur FreshRSS. Alertes du CERT-FR lues le jour même. Point complet le lendemain de chaque Patch Tuesday.</td></tr>
+          <tr><td style="font-weight:600">Tri et mémorisation</td><td>Favoris dans FreshRSS, puis une note Obsidian taguée pour chaque article qui me concerne (Windows Server, AD DS, Kerberos).</td></tr>
+          <tr><td style="font-weight:600">Restitution</td><td>Une fiche par semaine sur 4 semaines, publiée ici, avec une action concrète : test en labo ou vérification en entreprise.</td></tr>
+        </tbody></table></div>
+      </div>
+
+      <div class="vsec">
+        <h3 class="h2">Fiches de veille</h3>
+        <div class="card fiche">
+          <p class="meta">FICHE 01 · LUE LE 30/11/2026</p>
+          <h3>Patch Tuesday de novembre 2026 : failles critiques dans Active Directory</h3>
+          <p style="font-size:13.5px">Source : <a href="https://www.it-connect.fr/patch-tuesday-novembre-2026-recapitulatif/" target="_blank" rel="noopener">IT-Connect</a>, Florian Burnel, 11/11/2026</p>
+          <dl>
+            <dt>Résumé</dt>
+            <dd>Microsoft a corrigé 1 093 failles le 10 novembre 2026. Trois touchent directement les contrôleurs de domaine :
+              <div class="cves">
+                <div class="cve"><code>CVE-2026-118146</code><b>8,8</b><small>AD DS · exécution de code à distance</small></div>
+                <div class="cve"><code>CVE-2026-118148</code><b>7,5</b><small>AD DS · élévation jusqu'à SYSTEM</small></div>
+                <div class="cve"><code>CVE-2026-119958</code><b style="color:#dc2626">9,8</b><small>LDAP · sans authentification</small></div>
+              </div>
+              Aucune n'était exploitée au moment du correctif.</dd>
+            <dt>Analyse</dt>
+            <dd>La faille AD la plus grave n'exige qu'un simple compte utilisateur : un poste compromis par hameçonnage suffit pour viser le contrôleur de domaine.</dd>
+            <dt>Impact</dt>
+            <dd>Les contrôleurs de domaine doivent être patchés en priorité, avant les postes clients.</dd>
+            <dt>Action menée</dt>
+            <dd><ul class="todo">
+              <li>Vérifier l'installation de la mise à jour de novembre sur le contrôleur de domaine du labo</li>
+              <li>Vérifier que le port LDAP 389 n'est joignable que depuis le réseau interne</li>
+              <li>Échanger avec mon tuteur sur la planification des mises à jour des DC</li>
+            </ul></dd>
+          </dl>
+        </div>
+        <div class="tw" style="margin-top:16px"><table>
+          <thead><tr><th>Fiche</th><th>Date prévue</th><th>Sujet</th><th>Statut</th></tr></thead>
+          <tbody>
+            <tr><td>01</td><td>30/11/2026</td><td>Patch Tuesday novembre : failles AD DS et LDAP</td><td><span class="pill ok">Rédigée</span></td></tr>
+            <tr><td>02</td><td>09/12/2026</td><td>Patch Tuesday de décembre</td><td><span class="pill">À venir</span></td></tr>
+            <tr><td>03</td><td>16/12/2026</td><td>Abus des certificats AD CS</td><td><span class="pill">À venir</span></td></tr>
+            <tr><td>04</td><td>06/01/2027</td><td>Fin de NTLM et de RC4 dans Kerberos</td><td><span class="pill">À venir</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== A PROPOS ===================== -->
+<section class="page" id="p-apropos">
+  <div class="wrap">
+    <p class="eyebrow rv">À propos</p>
+    <h2 class="h1 rv">Qui suis-je ?</h2>
+    <p class="lead rv">Étudiant en BTS SIO option SISR en alternance, j'aime comprendre comment une infrastructure tient debout et comment la protéger. En dehors de l'informatique, je suis arbitre officiel de basket-ball en Seine-et-Marne.</p>
+    <div class="cv">
+      <div class="grid">
+        <div class="card rv">
+          <p class="meta">COMPÉTENCES INFORMATIQUES</p>
+          <div class="tags" style="margin-top:4px"><span class="tag">Windows Server</span><span class="tag">Active Directory</span><span class="tag">Linux</span><span class="tag">Cisco</span><span class="tag">VMware</span><span class="tag">HAProxy</span><span class="tag">GLPI</span><span class="tag">OCS Inventory</span><span class="tag">MariaDB</span><span class="tag">Power BI</span><span class="tag">Power Apps</span><span class="tag">Power Automate</span><span class="tag">Pack Office</span><span class="tag">Photoshop</span><span class="tag">C++</span></div>
+        </div>
+        <div class="card rv">
+          <p class="meta">QUALITÉS</p>
+          <p>Esprit d'équipe, respectueux, volontaire, ponctuel, assidu, prudent, persévérant, discret.</p>
+        </div>
+        <div class="card rv">
+          <p class="meta">LANGUES</p>
+          <ul class="kv"><li><span>Français</span><span>Courant</span></li><li><span>Anglais</span><span>B1</span></li></ul>
+        </div>
+        <div class="card rv">
+          <p class="meta">CENTRES D'INTÉRÊT</p>
+          <ul class="kv">
+            <li><span>Basket-ball</span><span>Meneur, Départementale 1</span></li>
+            <li><span>Arbitrage</span><span>Arbitre officiel, Seine-et-Marne</span></li>
+            <li><span>E-marque</span><span>Officiel, Seine-et-Marne</span></li>
+            <li><span>Autres</span><span>Jeux vidéo, manga</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card rv">
+          <p class="meta">FORMATION</p>
+          <ul class="tl">
+            <li><span class="d">2025 — en cours</span><b>BTS SIO option SISR, en alternance</b><p>Lycée IRIS, Paris 17e · alternance à l'HPEVM (CMR)</p></li>
+            <li><span class="d">2023 — 2025</span><b>BAC PRO Systèmes Numériques</b><p>Lycée IRIS, Paris 17e</p></li>
+            <li><span class="d">2020</span><b>Brevet des collèges, mention assez bien</b><p>Collège Condorcet, Pontault-Combault</p></li>
+          </ul>
+        </div>
+        <div class="card rv">
+          <p class="meta">EXPÉRIENCES</p>
+          <ul class="tl">
+            <li><span class="d">Octobre 2024 · 8 semaines</span><b>Stage — Winwithyou</b><p>Migration de données avec Power Apps, Power BI et Excel.</p></li>
+            <li><span class="d">Mai 2024 · 8 semaines</span><b>Stage — Winwithyou</b><p>Utilisation d'un CRM : insertion de données en base et automatisation avec Power Automate.</p></li>
+            <li><span class="d">Septembre 2021</span><b>Stage d'observation — Métropole Gestion, Paris</b><p>Service commercial et marketing : archivage, accueil des clients institutionnels, saisie de données sous Excel.</p></li>
+          </ul>
+        </div>
+        <div class="card rv">
+          <p class="meta">DIVERS</p>
+          <p>Permis de conduire B.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CV ===================== -->
+<section class="page" id="p-cv">
+  <div class="wrap">
+    <p class="eyebrow rv">Curriculum vitae</p>
+    <h2 class="h1 rv">CV</h2>
+    <div class="row rv" style="margin-bottom:24px">
+      <a class="btn pri" href="CV_Theo_Soulat.pdf" download>Télécharger le CV (PDF)</a>
+      <a class="btn" href="CV_Theo_Soulat.pdf" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>
+    </div>
+    <iframe class="cvframe rv" data-src="CV_Theo_Soulat.pdf" title="CV de Théo Soulat"></iframe>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Théo Soulat · Portfolio BTS SIO SISR</span>
+    <span><a href="https://www.linkedin.com/in/theo-soulat-701298356" target="_blank" rel="noopener" aria-label="LinkedIn" style="color:#0a66c2;display:inline-flex"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a></span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb"><button aria-label="Fermer">✕</button><img src="" alt="Tableau de synthèse agrandi"></div>
+
+<script>
+const pages=['accueil','entreprise','e5','e6','veille','apropos','cv'], subs=['synthese','realisations'];
+let curPage=null;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,sib=[...el.parentElement.children].filter(c=>c.classList.contains('rv'));
+  el.style.transitionDelay=Math.min(sib.indexOf(el),5)*60+'ms';el.classList.add('in');io.unobserve(el)}}),{threshold:.08});
+
+function showSub(s){
+  document.querySelectorAll('.subnav button').forEach(b=>b.classList.toggle('on',b.dataset.s===s));
+  document.querySelectorAll('.sub').forEach(d=>d.classList.toggle('on',d.id==='s-'+s));
+}
+function route(){
+  const parts=location.hash.replace('#/','').split('/');
+  let p=pages.includes(parts[0])?parts[0]:'accueil';
+  let s=subs.includes(parts[1])?parts[1]:'synthese';
+  if(p!==curPage){
+    document.querySelectorAll('.page').forEach(x=>x.classList.toggle('on',x.id==='p-'+p));
+    document.querySelectorAll('nav.links a').forEach(a=>a.classList.toggle('active',a.dataset.r===p));
+    document.querySelector('nav.links').classList.remove('open');
+    document.querySelectorAll('#p-'+p+' .rv').forEach(el=>{el.classList.remove('in');io.observe(el)});
+    scrollTo(0,0);curPage=p;
+  }
+  if(p==='e5')showSub(s);
+}
+document.querySelectorAll('.subnav button').forEach(b=>b.addEventListener('click',()=>{location.hash='#/e5/'+b.dataset.s}));
+document.querySelectorAll('[data-pdf]').forEach(b=>b.addEventListener('click',()=>{
+  const box=document.getElementById(b.dataset.pdf);
+  if(!box.firstChild){const f=document.createElement('iframe');f.src=box.dataset.src;f.title='Compte rendu PDF';box.appendChild(f)}
+  const open=box.classList.toggle('on');b.textContent=open?'Masquer l\'aperçu':'Aperçu du compte rendu';
+}));
+const lb=document.getElementById('lb');
+document.getElementById('openTab').addEventListener('click',e=>{e.preventDefault();lb.querySelector('img').src=e.currentTarget.href;lb.classList.add('on')});
+lb.addEventListener('click',e=>{if(e.target!==lb.querySelector('img'))lb.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+addEventListener('hashchange',()=>{route();const f=document.querySelector('#p-cv.on .cvframe');if(f&&!f.src)f.src=f.dataset.src});
+route();{const f=document.querySelector('#p-cv.on .cvframe');if(f&&!f.src)f.src=f.dataset.src}
+</script>
+</body>
+</html>
